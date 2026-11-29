@@ -3,13 +3,18 @@ name: Pre-commit
 
 "on":
   workflow_call:
+    inputs:
+      runner:
+        description: JSON runs-on value. Public repos pass '"ubuntu-latest"'; self-hosted runners are for private repos only.
+        type: string
+        default: '["self-hosted","Linux","X64","hetzner"]'
 
 permissions:
   contents: read
 
 jobs:
   pre-commit:
-    runs-on: [self-hosted, Linux, X64, hetzner]
+    runs-on: ${{ fromJSON(inputs.runner) }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

@@ -13,9 +13,10 @@ permissions:
 
 jobs:
   pre-commit:
-    # Fork PRs never run on the self-hosted runner.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     uses: ./.github/workflows/pre-commit.yml
+    with:
+      runner: '"ubuntu-latest"'
 
   release:
     needs: [pre-commit]
@@ -25,3 +26,4 @@ jobs:
     uses: ./.github/workflows/release-calver.yml
     with:
       sha: ${{ github.sha }}
+      runner: '"ubuntu-latest"'
