@@ -12,6 +12,10 @@ name: Release (calver)
         description: Publish as a prerelease that never becomes Latest
         type: boolean
         default: false
+      runner:
+        description: JSON runs-on value. Public repos pass '"ubuntu-latest"'; self-hosted runners are for private repos only.
+        type: string
+        default: '["self-hosted","Linux","X64","hetzner"]'
 
 permissions:
   contents: read
@@ -24,7 +28,7 @@ concurrency:
 jobs:
   release:
     name: Publish calver release
-    runs-on: [self-hosted, Linux, X64, hetzner]
+    runs-on: ${{ fromJSON(inputs.runner) }}
     timeout-minutes: 15
     permissions:
       contents: write

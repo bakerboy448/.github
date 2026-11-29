@@ -15,7 +15,7 @@ Publishes a GitHub release tagged with a calendar version after the caller has v
 | No-op cases | The SHA already carries a calver tag, or a newer calver tag already contains it (superseded). |
 | Notes | Built with a pinned `git-cliff` from the commits since the previous calver tag, grouped by conventional-commit type, plus a compare link. |
 | Publish | Creates a draft against the exact SHA, then publishes it as Latest. |
-| Runner | `[self-hosted, Linux, X64, hetzner]`. |
+| Runner | `runner` input; default `[self-hosted, Linux, X64, hetzner]`. Public repositories pass `'"ubuntu-latest"'`: self-hosted runners serve private repositories only. |
 | Concurrency | One release job per repository, queued, never cancelled. |
 
 Inputs:
@@ -24,6 +24,7 @@ Inputs:
 | --- | --- | --- | --- |
 | `sha` | string, required | none | Commit already validated by the caller. The workflow releases this SHA, not the branch tip. |
 | `prerelease` | boolean | `false` | Publish as a prerelease that never becomes Latest. |
+| `runner` | string (JSON) | `'["self-hosted","Linux","X64","hetzner"]'` | `runs-on` value. A public repository passes `'"ubuntu-latest"'`. |
 
 The calling job needs `permissions: contents: write`.
 
