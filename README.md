@@ -57,6 +57,7 @@ For repositories whose validation is split across several workflow files. A `wor
 | `required_workflows` | Comma-separated workflow files that run on every push; a missing or unfinished run defers the release. |
 | `optional_workflows` | Comma-separated path-filtered workflow files; no run for the SHA means inapplicable, a run must succeed. |
 | `prerelease` | As in `release-calver.yml`. |
+| `runner` | As in `release-calver.yml`; passed through to it. |
 
 The caller is a small `release.yml` triggered by `workflow_run` of those workflows, with `permissions: contents: write` and `actions: read`. Deployment workflows stay out of both lists.
 
