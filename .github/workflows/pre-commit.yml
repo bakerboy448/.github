@@ -31,5 +31,3 @@ jobs:
 
       - name: Run pre-commit
         run: pre-commit run --show-diff-on-failure --color=always --all-files
-        env:
-          SKIP: no-commit-to-branch

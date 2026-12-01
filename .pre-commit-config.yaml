@@ -11,6 +11,7 @@ repos:
         args: ["--maxkb=1000"]
       - id: no-commit-to-branch
         args: ['--branch', 'master']
+        stages: [pre-push]
 
   - repo: https://github.com/adrienverge/yamllint
     rev: v1.35.1
