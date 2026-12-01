@@ -78,3 +78,10 @@ jobs:
       sha: ${{ github.event.workflow_run.head_sha }}
       required_workflows: ci.yml,pre-commit.yml
 ```
+
+## Development
+
+- Run `pre-commit install` once per clone; it installs the commit and push hooks.
+- Commit-stage hooks run the same lint, format, and check hooks CI runs, so a local commit fails the way CI would.
+- This repo has no separate test suite; CI runs the same hooks.
+- Run everything with `pre-commit run --all-files --hook-stage pre-push`.
