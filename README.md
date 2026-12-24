@@ -1,6 +1,6 @@
 # bakerboy448/.github
 
-Shared community health files, issue and PR templates, Renovate presets, and reusable workflows for `bakerboy448` repositories.
+Shared community health files, issue and PR templates, and reusable workflows for `bakerboy448` repositories. The shared Renovate preset is [`renovate-automerge.json`](https://github.com/baker-scripts/.github/blob/main/renovate-automerge.json) in `baker-scripts/.github`.
 
 ## Reusable workflows
 
@@ -77,6 +77,18 @@ jobs:
     with:
       sha: ${{ github.event.workflow_run.head_sha }}
       required_workflows: ci.yml,pre-commit.yml
+```
+
+### `pre-commit.yml`
+
+Runs `pre-commit run --all-files` with a pinned pre-commit version. It takes one input, `runner`, with the same default as `release-calver.yml`; a public repository passes `'"ubuntu-latest"'`.
+
+```yaml
+jobs:
+  pre-commit:
+    uses: bakerboy448/.github/.github/workflows/pre-commit.yml@<full-sha>
+    with:
+      runner: '"ubuntu-latest"'
 ```
 
 ## Development
