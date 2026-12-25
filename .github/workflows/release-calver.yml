@@ -97,15 +97,14 @@ jobs:
 
           # Resume or no-op when this SHA already has a calver release or tag.
           tags="$(git tag --list '[0-9][0-9][0-9][0-9].[0-9][0-9].[0-9][0-9]' '[0-9][0-9][0-9][0-9].[0-9][0-9].[0-9][0-9].[0-9]*')"
-          for t in $tags; do
-            tsha="$(git rev-list -n1 "$t")"
-            if [ "$tsha" = "$SHA" ]; then
+          # One git call: a call per tag took minutes in a repo with thousands of tags.
+          t="$(git tag --contains "$SHA" --list '[0-9][0-9][0-9][0-9].[0-9][0-9].[0-9][0-9]' '[0-9][0-9][0-9][0-9].[0-9][0-9].[0-9][0-9].[0-9]*' | sed -n 1p)"
+          if [ -n "$t" ]; then
+            if [ "$(git rev-list -n1 "$t")" = "$SHA" ]; then
               echo "SHA already tagged $t; no-op."; exit 0
             fi
-            if git merge-base --is-ancestor "$SHA" "$tsha"; then
-              echo "SHA is covered by newer release $t; superseded."; exit 0
-            fi
-          done
+            echo "SHA is covered by newer release $t; superseded."; exit 0
+          fi
           draft_tag="$(printf '%s\n' "$existing" | awk -F'\t' -v s="$SHA" '$2==s && $3=="true"{print $1; exit}')"
 
           if [ -n "$draft_tag" ]; then
