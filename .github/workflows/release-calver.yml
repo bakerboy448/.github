@@ -135,6 +135,15 @@ jobs:
           fi
           [ -s "$RUNNER_TEMP/notes.md" ] || echo "Initial release." > "$RUNNER_TEMP/notes.md"
 
+          # GitHub refuses GITHUB_TOKEN a release at a commit whose workflow files differ from
+          # the default branch (REST docs, "Create a release"). The newest commit never differs.
+          git fetch origin HEAD
+          if git merge-base --is-ancestor "$SHA" FETCH_HEAD &&
+            [ -n "$(git diff --name-only --diff-filter=d FETCH_HEAD "$SHA" -- .github/workflows)" ]; then
+            echo "::notice::Release skipped: $SHA is behind $(git rev-parse FETCH_HEAD), which changed .github/workflows. The next release covers it."
+            exit 0
+          fi
+
           if [ -z "$draft_tag" ]; then
             gh release create "$TAG" --draft --target "$SHA" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
           else
