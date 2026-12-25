@@ -12,7 +12,7 @@ Publishes a GitHub release tagged with a calendar version after the caller has v
 | --- | --- |
 | Tag format | `yyyy.mm.dd`, then `yyyy.mm.dd.2`, `yyyy.mm.dd.3` for further releases on the same UTC day. No `v` prefix. |
 | Tag allocation | Reads existing calver tags and release records, so a draft left by a failed run is resumed with the same tag. |
-| No-op cases | The SHA already carries a calver tag, or a newer calver tag already contains it (superseded). |
+| No-op cases | The SHA already carries a calver tag, a newer calver tag already contains it (superseded), or the default branch is ahead of it with changed workflow files. GitHub refuses a release at such a commit; the next release covers it. |
 | Notes | Built with a pinned `git-cliff` from the commits since the previous calver tag, grouped by conventional-commit type, plus a compare link. |
 | Publish | Creates a draft against the exact SHA, then publishes it as Latest. |
 | Runner | `runner` input; default `[self-hosted, Linux, X64, hetzner]`. Public repositories pass `'"ubuntu-latest"'`: self-hosted runners serve private repositories only. |
